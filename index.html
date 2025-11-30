@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Compassionate Hearts | Share What You Don’t Use</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Compassionate Hearts connects people who want to donate unused items with people who need them."
+  />
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-soft: #ccfbf1;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 12px 30px rgba(15, 118, 110, 0.12);
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #ecfeff 0, #f9fafb 40%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ecfeff;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.3);
+    }
+
+    .brand-text-title {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.04);
+      border: 1px solid rgba(15, 118, 110, 0.12);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-text {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 9px 18px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ecfeff;
+      box-shadow: 0 12px 25px rgba(15, 118, 110, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(15, 118, 110, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-soft);
+    }
+
+    .hero-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-card-main {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-main strong {
+      color: var(--primary);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .hero-pill {
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-pill span {
+      color: var(--muted);
+    }
+
+    .hero-card-footer {
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 26px;
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      background: #f9fafb;
+      transition: border 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.18);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .helper {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .inline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    .info-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 10px;
+    }
+
+    .whatsapp-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 38px rgba(22, 163, 74, 0.55);
+      color: white;
+      z-index: 50;
+    }
+
+    .whatsapp-fab svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .whatsapp-fab:hover {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .two-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 18px 14px 70px;
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">CH</div>
+        <div>
+          <div class="brand-text-title">Compassionate Hearts</div>
+          <div class="brand-text-sub">Connecting unused items with people who need them</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#list-item">List an item</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Zero-cost sharing platform
+          </div>
+          <h1 class="hero-title">
+            Give things a <span>second life</span> with Compassionate Hearts.
+          </h1>
+          <p class="hero-text">
+            We match people who want to donate clean, usable items with individuals and families who
+            truly need them. Simple, direct and free — one small act of kindness at a time.
+          </p>
+          <div class="hero-actions">
+            <a href="#list-item" class="btn btn-primary">
+              List an item now
+              <span>→</span>
+            </a>
+            <a href="#how-it-works" class="btn btn-ghost">
+              How it works
+            </a>
+          </div>
+          <p class="hero-hint">
+            No selling, no fees — just neighbours helping neighbours.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick overview of the charity">
+          <div class="hero-card-tag">Why this matters</div>
+          <div class="hero-card-main">
+            Every <strong>unused coat, phone or toy</strong> could help someone nearby feel warmer,
+            safer or more supported. You don’t have to throw it away — you can pass it on.
+          </div>
+          <div class="hero-card-grid">
+            <div class="hero-pill">
+              <span>Donate for free</span>
+            </div>
+            <div class="hero-pill">
+              <span>Direct contact</span>
+            </div>
+            <div class="hero-pill">
+              <span>Local community</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <span>Start with one item today.</span>
+            <span>💚 Compassion in action</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="section-header">
+          <h2 class="section-title">How Compassionate Hearts works</h2>
+          <p class="section-subtitle">
+            Three simple steps to move items from cupboards to people who need them.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <h3 class="step-title">List what you want to give</h3>
+            <p class="step-text">
+              Add a short description, condition and your area. Only offer clean, safe items that you
+              would give to a friend.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <h3 class="step-title">Connect directly</h3>
+            <p class="step-text">
+              People in need can contact you directly using email or WhatsApp to arrange collection or
+              meeting in a safe public place.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <h3 class="step-title">Share the kindness</h3>
+            <p class="step-text">
+              Once the item finds a new home, mark it as collected and, if you like, list something
+              else. Small actions add up.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section two-column" id="list-item">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">List an item to donate or request</h2>
+            <p class="section-subtitle">Fill in this form and send it to us.</p>
+          </div>
+          <!--
+            TIP FOR YOU:
+            Replace the email below with your real charity email address.
+          -->
+          <form
+            action="mailto:compassionatehearts@example.com"
+            method="post"
+            enctype="text/plain"
+          >
+            <div class="inline">
+              <div class="field-group">
+                <label for="name">Your name</label>
+                <input id="name" name="Name" type="text" required />
+              </div>
+              <div class="field-group">
+                <label for="role">I am</label>
+                <select id="role" name="I am">
+                  <option value="donor">Offering an item</option>
+                  <option value="receiver">Looking for an item</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="inline">
+              <div class="field-group">
+                <label for="email">Email</label>
+                <input id="email" name="Email" type="email" required />
+                <p class="helper">We will share this only with the person you connect with.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="whatsapp">WhatsApp number (optional)</label>
+                <input
+                  id="whatsapp"
+                  name="WhatsApp"
+                  type="tel"
+                  placeholder="+353 87 000 0000"
+                />
+                <p class="helper">Include country code if possible.</p>
+              </div>
+            </div>
+
+            <div class="inline">
+              <div class="field-group">
+                <label for="category">Item category</label>
+                <select id="category" name="Category">
+                  <option value="clothing">Clothing & shoes</option>
+                  <option value="baby">Baby items</option>
+                  <option value="home">Home & kitchen</option>
+                  <option value="tech">Tech & devices</option>
+                  <option value="books">Books & school</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="location">Your area / town</label>
+                <input
+                  id="location"
+                  name="Location"
+                  type="text"
+                  placeholder="e.g. Dublin 1, Cork city"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="description">Item details or what you need</label>
+              <textarea
+                id="description"
+                name="Description"
+                placeholder="e.g. Warm winter coat, size M, good condition…"
+                required
+              ></textarea>
+              <p class="helper">
+                Please be honest about item condition (new, like new, used, needs repair, etc.).
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-preference">Preferred way to be contacted</label>
+              <select id="contact-preference" name="Preferred contact">
+                <option value="whatsapp">WhatsApp message</option>
+                <option value="email">Email</option>
+                <option value="either">Either WhatsApp or email</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Send details
+            </button>
+            <p class="helper">
+              When you click “Send details”, your email app will open with all details filled in – just
+              press send.
+            </p>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3 class="section-title">A few gentle guidelines</h3>
+          <p class="section-subtitle">
+            Help us keep Compassionate Hearts safe, respectful and useful for everyone.
+          </p>
+          <ul class="info-list">
+            <li><strong>Clean & safe only.</strong> Please only share items that are safe and in usable condition.</li>
+            <li><strong>Meet in public.</strong> Arrange handovers in public places when possible.</li>
+            <li><strong>No money.</strong> This platform is for donations, not for selling items.</li>
+            <li><strong>Respect privacy.</strong> Only share contact details you are comfortable using.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge">Minimal & ad-free</span>
+            <span class="badge">Community powered</span>
+            <span class="badge">Kindness first</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Contact Compassionate Hearts</h2>
+            <p class="section-subtitle">
+              Reach out if you have questions, want to partner, or need help using the platform.
+            </p>
+          </div>
+          <ul class="info-list">
+            <li><strong>Email:</strong> compassionatehearts@example.com</li>
+            <li><strong>WhatsApp:</strong> +353 87 000 0000</li>
+            <li><strong>Availability:</strong> Monday – Friday, 10:00–17:00</li>
+          </ul>
+          <p class="helper" style="margin-top:8px;">
+            Note: Replace these contact details with your real email and phone number when you go live.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Compassionate Hearts.</span>
+      <span>Built with care to make sharing easier.</span>
+    </footer>
+  </div>
+
+  <!-- Floating WhatsApp contact button -->
+  <!-- TIP FOR YOU: Replace YOURNUMBER with your real WhatsApp number, e.g. 353870000000 -->
+  <a
+    href="https://wa.me/YOURNUMBER?text=Hi%20Compassionate%20Hearts%2C%20I%20would%20like%20to%20donate%20or%20request%20an%20item."
+    class="whatsapp-fab"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with Compassionate Hearts on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M16 3C9.373 3 4 8.373 4 15c0 2.12.552 4.086 1.514 5.81L4 29l8.39-1.482A11.9 11.9 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3Zm0 2c5.523 0 10 4.477 10 10 0 5.524-4.477 10-10 10-1.657 0-3.216-.402-4.59-1.114l-.328-.166-4.97.878.92-4.847-.187-.315A9.93 9.93 0 0 1 6 15c0-5.523 4.477-10 10-10Zm-3.253 5.248c-.247-.55-.507-.561-.743-.571l-.635-.01c-.221 0-.58.083-.883.415-.304.332-1.158 1.13-1.158 2.756 0 1.626 1.186 3.195 1.352 3.414.166.22 2.344 3.744 5.79 5.096 2.864 1.132 3.446.908 4.067.851.621-.057 2.005-.819 2.288-1.612.283-.793.283-1.472.198-1.612-.085-.14-.304-.221-.635-.387-.332-.166-1.964-1.003-2.268-1.118-.304-.114-.525-.171-.743.172-.218.343-.853 1.118-1.046 1.346-.193.228-.386.257-.717.091-.332-.166-1.401-.515-2.67-1.64-.987-.883-1.653-1.973-1.847-2.316-.193-.343-.02-.53.145-.695.149-.148.332-.386.498-.579.166-.193.221-.343.332-.579.111-.237.055-.429-.027-.596-.083-.166-.733-1.777-1.028-2.416Z"
+      />
+    </svg>
+  </a>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
